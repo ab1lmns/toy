@@ -122,7 +122,9 @@ function GuestRound({ client, seat, code }: {
           {voted ? (
             <div className="success" role="status"><span aria-hidden="true">✓</span> Голос принят</div>
           ) : room.status === 'open' ? (
-            <AnswerButtons options={room.options} disabled={sending} onChoose={vote} />
+            snapshot?.voted === null
+              ? <p role="status">Проверяем, голосовали ли вы…</p>
+              : <AnswerButtons options={room.options} disabled={sending} onChoose={vote} />
           ) : (
             <p role="status">Голосование завершено.</p>
           )}
@@ -132,8 +134,8 @@ function GuestRound({ client, seat, code }: {
       {voteError && !voted && <p className="error" role="alert">{voteError}</p>}
       {error && (
         <>
-          <p className="error" role="alert">{error}</p>
-          <button className="secondary" onClick={retry}>Обновить раунд</button>
+          <p role="status">{error}</p>
+          <button className="secondary" onClick={retry}>Подключиться снова</button>
         </>
       )}
     </main>
